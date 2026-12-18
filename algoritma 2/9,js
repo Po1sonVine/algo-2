@@ -1,0 +1,84 @@
+const prompt = require('prompt-sync')({sigint: true});
+
+console.log("----------------------")
+console.log("MENENTUKAN JUMLAH HARI")
+console.log("----------------------");
+
+let inputBulan = prompt("Masukkan nomor atau nama bulan: ")
+let tahun = Number(prompt("Masukkan tahun: "));
+
+let namaBulan = "";
+let jumlahHari = 0;
+
+let Kabisat = (tahun % 4 === 0 && tahun % 100 !== 0) || (tahun % 400 === 0);
+
+switch (inputBulan) {
+    case "1":
+    case "Januari":
+        namaBulan = "Januari"
+        jumlahHari = 31
+        break
+    case "2":
+    case "Februari":
+        namaBulan = "Februari"
+        jumlahHari = Kabisat ? 29 : 28
+        break
+    case "3":
+    case "Maret":
+        namaBulan = "Maret"
+        jumlahHari = 31
+        break
+    case "4":
+    case "April":
+        namaBulan = "April"
+        jumlahHari = 30
+        break
+    case "5":
+    case "Mei":
+        namaBulan = "Mei"
+        jumlahHari = 31
+        break
+    case "6":
+    case "Juni":
+        namaBulan = "Juni"
+        jumlahHari = 30
+        break
+    case "7":
+    case "Juli":
+        namaBulan = "Juli"
+        jumlahHari = 31
+        break
+    case "8":
+    case "Agustus":
+        namaBulan = "Agustus"
+        jumlahHari = 31
+        break
+    case "9":
+    case "September":
+        namaBulan = "September"
+        jumlahHari = 30
+        break
+    case "10":
+    case "Oktober":
+        namaBulan = "Oktober"
+        jumlahHari = 31
+        break
+    case "11":
+    case "November":
+        namaBulan = "November"
+        jumlahHari = 30
+        break
+    case "12":
+    case "Desember":
+        namaBulan = "Desember"
+        jumlahHari = 31
+        break
+    default:
+        console.log("Bulan tidak valid!");
+}
+
+if (jumlahHari > 0) {
+    console.log("Bulan      : " + namaBulan)
+    console.log("Tahun      : " + tahun)
+    console.log("Jumlah Hari: " + jumlahHari + " hari");
+}
